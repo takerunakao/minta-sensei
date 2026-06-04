@@ -13,11 +13,14 @@ export interface QaLog {
 
 export function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   return Boolean(
     url &&
+      anon &&
       serviceKey &&
       !url.includes("xxxxxxxx") &&
+      !anon.includes("xxxxxxxx") &&
       !serviceKey.includes("xxxxxxxx"),
   );
 }
